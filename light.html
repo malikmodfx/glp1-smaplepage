@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sample GLP-1 product page (light)</title>
+<meta name="claude:search" content="A light, pastel-coloured sample telehealth product page for a compounded semaglutide monthly plan, built as a template for Google Merchant Center listings. It shows each page section in order: hero with one monthly price, eligibility table, how it works, what's included, provider and pharmacy details, pricing card, full safety information with a boxed warning, and a footer with business details. Highlighted text marks placeholders to replace.">
+<meta name="description" content="Compounded semaglutide, prescribed by a licensed provider after an online medical intake. Prescription required. Compounded medications are not FDA-approved.">
+<!--
+  SAMPLE TEMPLATE. Everything inside <span class="ph"> is a placeholder: replace it, then remove the class.
+  Feed item for this page must match it exactly:
+    title: Compounded Semaglutide – Rx Required – Monthly Plan
+    price: 199.00 USD   (same number in every price block below and at checkout, month one)
+    subscription_cost: period month, period_length 1, amount 199.00 USD
+    link: this page's URL on the LegitScript-certified domain
+    image_link: your own vial photo, labeled Rx only (no brand-name pens)
+    identifier_exists: no   brand: your brand   shipping: US, licensed states only
+  Every "Get started" / "Check eligibility" link must open the live medical intake (replace INTAKE_URL).
+-->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"Compounded Semaglutide","brand":{"@type":"Brand","name":"Brandname Health"},
+ "description":"Compounded semaglutide, once-weekly injection, prescribed by a licensed provider after an online medical intake. Prescription required. Compounded medications are not FDA-approved.",
+ "offers":{"@type":"Offer","price":"199.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://www.example.com/semaglutide"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, friendly telehealth brand; nothing promised but process.
+   IDEA: a soft-lit clinic leaflet: airy pastel bands, one clear price, safety printed in full.
+   PICTURE: a drawn glass vial on a pale sky-to-peach field, labeled Rx only.
+   COLOUR and TYPE: periwinkle #5671c9 lead, sky #f1f5ff and peach #fff4ee bands, soft coral #d9603b for the one warning accent; Newsreader titles, DM Sans body.
+   LAYOUT: hero split (picture left, product block right) then full-width bands in the order of the guide. Light palette in every theme. */
+:root{color-scheme:light;
+--bg:#fcfdff;--ink:#22304a;--mute:#5d6a80;--sea:#5671c9;--seaS:#eef2fe;--mist:#f1f5ff;--peach:#fff4ee;
+--line:#e1e7f3;--coral:#d9603b;--card:#ffffff;--ph:#fff1a8;--phink:#4a3d00;--warn:#fff7f3;--foot:#f4f6fc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance;margin:0 0 .4em;color:#1c2942}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:19px;font-family:inherit;font-weight:700;line-height:1.3}
+p{margin:0 0 .9em}a{color:var(--sea)}
+.ph{background:var(--ph);color:var(--phink);border-radius:3px;padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.mist{background:var(--mist)}.peach{background:var(--peach)}
+.note{background:var(--seaS);color:var(--ink);font-size:13px;padding:8px max(5vw,16px);text-align:center;border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:5;background:rgba(252,253,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px)}
+.logo{font-family:Newsreader,serif;font-size:22px;font-weight:600;text-decoration:none;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--sea);color:#fff;font-weight:600;text-decoration:none;border:0;font-family:inherit;font-size:16px;box-shadow:0 8px 20px -10px rgba(86,113,201,.7)}
+.btn:hover{background:#4a64b8}.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.btn.sm{min-height:44px;padding:0 20px;font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.pic{background:radial-gradient(90% 80% at 25% 15%,#ffffff 0%,#e3eaff 45%,#ffe6da 100%);border-radius:28px;aspect-ratio:1/1;position:relative;overflow:hidden;border:1px solid var(--line)}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.eyebrow{font-size:14px;font-weight:600;color:var(--sea);margin-bottom:6px}
+.perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;list-style:none;padding:0;margin:14px 0 20px;font-size:15px}
+.perks li{display:flex;gap:8px;align-items:baseline}.perks li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#f4a98c;transform:translateY(-1px)}
+.price{font-family:Newsreader,serif;font-size:44px;font-weight:600;line-height:1;white-space:nowrap;color:#1c2942}
+.price small{font:500 16px "DM Sans",sans-serif;color:var(--mute)}
+.rx{font-size:15px;color:var(--mute);margin:10px 0}
+.terms{font-size:14px;color:var(--mute);background:var(--mist);border-radius:12px;padding:10px 14px;margin:12px 0 18px}
+.isi-link{display:inline-block;margin:16px 0 10px;font-size:14px;font-weight:600}
+details{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-top:10px}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:48px;align-items:center}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:20px;color:var(--sea)}details[open] summary::after{content:"–"}
+details>div{padding:0 16px 14px;font-size:15px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}th{font-weight:700;background:var(--seaS)}
+.fine{font-size:13px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s;list-style:none;padding:0;margin:28px 0 0}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--seaS);color:var(--sea);font-weight:700;margin-bottom:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.tile p{font-size:15px;color:var(--mute);margin:0}
+.callout{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;font-size:17px}
+.quote{font-family:Newsreader,serif;font-size:20px;line-height:1.35;margin:0 0 12px}
+.who{font-size:13px;color:var(--mute)}
+.pcard{max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 18px 40px -24px rgba(86,113,201,.45)}
+.pcard .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--seaS);color:var(--sea)}
+.box{border:2px solid #22304a;padding:18px 20px;border-radius:8px;background:var(--warn);margin:18px 0}
+.box h3{margin-top:0;font-size:17px}
+.isi p,.isi li{font-size:15px}
+.isi ul{padding-left:20px;margin:0 0 1em}
+footer{background:var(--foot);color:var(--ink);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--sea)}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer ul{list-style:none;padding:0;margin:0}footer li{margin:6px 0}
+.seal{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;color:var(--ink);text-decoration:none}
+.seal b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sea);color:#fff;font-size:12px}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.steps,.grid3,footer .cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){header.top .btn{display:none}.perks{grid-template-columns:minmax(0,1fr)}th,td{padding:10px 8px}}
+</style>
+</head>
+<body>
+
+<div class="note">Sample page. Text <span class="ph">highlighted like this</span> is a placeholder to replace before launch.</div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><span class="ph">Brandname Health</span></a>
+  <a class="btn sm" href="https://intake.example.com/start">Get started</a>
+</div></header>
+
+<main id="top">
+
+<!-- 1. HERO: exact product name, one monthly price, Rx line, CTA to intake, safety link, own product image -->
+<section class="band"><div class="wrap hero">
+  <div class="pic" role="img" aria-label="Vial of compounded semaglutide labeled Rx only">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <defs>
+        <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#c9d6f5" stop-opacity=".7"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".5"/><stop offset="1" stop-color="#b7c6ef" stop-opacity=".7"/></linearGradient>
+        <linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#9aa7b2"/><stop offset=".5" stop-color="#eef2f5"/><stop offset="1" stop-color="#8794a0"/></linearGradient>
+        <linearGradient id="liq" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8f4fb" stop-opacity=".35"/><stop offset="1" stop-color="#bfe0f3" stop-opacity=".55"/></linearGradient>
+      </defs>
+      <ellipse cx="200" cy="352" rx="120" ry="16" fill="#7d8fc4" opacity=".25"/>
+      <rect x="168" y="62" width="64" height="30" rx="6" fill="url(#cap)"/>
+      <rect x="176" y="90" width="48" height="22" fill="#b9c4cd"/>
+      <path d="M150 128 q0-16 18-16 h64 q18 0 18 16 v206 q0 18-18 18 h-64 q-18 0-18-18z" fill="url(#glass)" stroke="#8ea3d8" stroke-opacity=".9" stroke-width="2"/>
+      <path d="M152 210 h96 v124 q0 16-16 16 h-64 q-16 0-16-16z" fill="url(#liq)"/>
+      <rect x="156" y="176" width="88" height="118" rx="4" fill="#ffffff" stroke="#e1e7f3"/>
+      <text x="200" y="202" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="700" fill="#5671c9">BRANDNAME HEALTH</text>
+      <text x="200" y="226" text-anchor="middle" font-family="Newsreader,serif" font-size="14" fill="#13212e">Compounded</text>
+      <text x="200" y="243" text-anchor="middle" font-family="Newsreader,serif" font-size="14" font-weight="600" fill="#13212e">Semaglutide</text>
+      <text x="200" y="262" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="#4d5d6c">For subcutaneous use</text>
+      <text x="200" y="282" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" font-weight="700" fill="#d9603b">Rx only</text>
+      <rect x="160" y="134" width="8" height="190" rx="4" fill="#ffffff" opacity=".7"/>
+    </svg>
+  </div>
+  <div>
+    <div class="eyebrow">Clinician-guided treatment from home</div>
+    <h1>Compounded Semaglutide</h1>
+    <ul class="perks">
+      <li>One clear monthly price</li><li>Free shipping when prescribed</li>
+      <li>Once-weekly injection</li><li>Ongoing care-team support</li>
+    </ul>
+    <div class="price"><span class="ph">$199</span> <small>per month</small></div>
+    <p class="rx">Eligibility evaluation and prescription required. Medication is provided only if deemed medically appropriate by a licensed provider.</p>
+    <p class="terms">Billed monthly. Your plan renews automatically each month until you cancel. Cancel anytime in your account or by calling <span class="ph">(000) 000-0000</span>; cancellation stops your next renewal. See our <a href="#terms">subscription and cancellation terms</a>.</p>
+    <a class="btn" href="https://intake.example.com/start">Get started</a><br>
+    <a class="isi-link" href="#safety">Important safety information, including boxed warning</a>
+    <details><summary>How to take it</summary><div>Compounded semaglutide is generally given as a once-weekly injection under the skin, following your prescriber's instructions. Your clinician sets a dose schedule intended to support tolerance and appropriate follow-up.</div></details>
+    <details><summary>Potential side effects</summary><div>Common side effects of GLP-1 medications may include nausea, diarrhea, vomiting, constipation and stomach discomfort. Serious side effects are possible; read the <a href="#safety">important safety information</a> and talk with your clinician about risks, benefits and alternatives.</div></details>
+  </div>
+</div></section>
+
+<!-- 2. ELIGIBILITY: soft wording, provider decides, approval not guaranteed -->
+<section class="band mist"><div class="wrap two">
+  <div>
+    <h2>Is compounded semaglutide right for you?</h2>
+    <p>A licensed provider reviews your health history to decide whether treatment is appropriate. This chart shows who is generally considered.</p>
+  </div>
+  <div>
+    <table>
+      <thead><tr><th>Body mass index (BMI)</th><th>Provider review</th></tr></thead>
+      <tbody>
+        <tr><td>30 or higher</td><td>Likely considered</td></tr>
+        <tr><td>27 to 29.9 with a weight-related condition</td><td>Likely considered</td></tr>
+        <tr><td>25 to 26.9**</td><td>Case by case</td></tr>
+      </tbody>
+    </table>
+    <p class="fine" style="margin-top:12px">* This chart is not meant for medical diagnosis. A licensed prescriber evaluates each patient's health profile and determines whether treatment is appropriate; approval is not guaranteed by the criteria above.<br>** Those with a BMI of 25 to 26.9 may be considered after further review for additional weight-related medical issues.</p>
+  </div>
+</div></section>
+
+<!-- 3. HOW IT WORKS: "if prescribed" always stated -->
+<section class="band"><div class="wrap">
+  <h2>How it works</h2>
+  <a class="btn" href="https://intake.example.com/start">Get started</a>
+  <ol class="steps">
+    <li><h3>Answer a few questions</h3><p>Tell us about your health history and confirm that you are eligible for a clinician-guided treatment visit.</p></li>
+    <li><h3>Meet your provider</h3><p>A licensed provider at <span class="ph">Medical Group Legal Name, P.A.</span> reviews your intake and discusses treatment options, including compounded semaglutide when appropriate.</p></li>
+    <li><h3>Receive your prescription</h3><p>If prescribed, your medication is prepared by our partner pharmacy and shipped to your door, with ongoing support from your care team.</p></li>
+  </ol>
+</div></section>
+
+<!-- 4. PROGRAM OVERVIEW -->
+<section class="band peach"><div class="wrap two">
+  <div><h2>Simple, consistent care</h2><p>Get clinician-guided support, a clear monthly price and treatment delivered from home when prescribed.</p></div>
+  <div class="callout">Compounded semaglutide is a treatment option that a licensed provider may consider based on your individual health history and goals.</div>
+</div></section>
+
+<!-- 5. WHAT'S INCLUDED: list only what the monthly price covers -->
+<section class="band"><div class="wrap">
+  <h2>What's included each month</h2>
+  <div class="grid3">
+    <div class="tile"><h3>Prescription care</h3><p>Your provider reviews your information and may prescribe compounded semaglutide when medically appropriate.</p></div>
+    <div class="tile"><h3>Provider support</h3><p>Message your care team about dosing, side effects and questions between visits.</p></div>
+    <div class="tile"><h3>Clear pricing</h3><p>One monthly price of <span class="ph">$199</span> for the treatment discussed with your provider. No extra consult or shipping fees.</p></div>
+    <div class="tile"><h3>Medication, when prescribed</h3><p>Prepared by a state-licensed compounding pharmacy and shipped to your door.</p></div>
+    <div class="tile"><h3>Nutrition and activity guidance</h3><p><span class="ph">Describe only what is really included, or remove this tile.</span></p></div>
+    <div class="tile"><h3>Progress check-ins</h3><p><span class="ph">Describe only what is really included, or remove this tile.</span></p></div>
+  </div>
+</div></section>
+
+<!-- 6. TRUST: licensed providers, named medical group and pharmacy -->
+<section class="band mist"><div class="wrap">
+  <h2>Care from licensed providers</h2>
+  <div class="grid3">
+    <div class="tile"><h3>Online care</h3><p>Complete your intake and visit from home, in the states where we are licensed: <span class="ph">list states</span>.</p></div>
+    <div class="tile"><h3>Licensed providers</h3><p>Each prescription decision is made by a licensed provider at <span class="ph">Medical Group Legal Name, P.A.</span> after review of your individual profile.</p></div>
+    <div class="tile"><h3>Licensed pharmacy</h3><p>Prescriptions are filled by <span class="ph">Pharmacy Legal Name</span>, a state-licensed 503A compounding pharmacy in <span class="ph">City, State</span> (license <span class="ph">#000000</span>).</p></div>
+  </div>
+</div></section>
+
+<!-- 7. TESTIMONIALS: real, consented quotes about the process only; no results, numbers or photos -->
+<section class="band"><div class="wrap">
+  <h2>What members say about the process</h2>
+  <div class="grid3">
+    <div class="tile"><p class="quote"><span class="ph">Real patient quote about the online intake or care team. No results.</span></p><div class="who">Brandname member · Individual experiences vary</div></div>
+    <div class="tile"><p class="quote"><span class="ph">Real patient quote about shipping or support. No results.</span></p><div class="who">Brandname member · Individual experiences vary</div></div>
+    <div class="tile"><p class="quote"><span class="ph">Real patient quote about talking with a provider. No results.</span></p><div class="who">Brandname member · Individual experiences vary</div></div>
+  </div>
+</div></section>
+
+<!-- 8. PRICE BLOCK + ABOUT COMPOUNDED: same price, same Rx line, not FDA-approved -->
+<section class="band mist"><div class="wrap two">
+  <div>
+    <div class="pill">Compounded Semaglutide</div>
+    <div class="price" style="margin-top:14px"><span class="ph">$199</span> <small>every month</small></div>
+    <p class="rx">Eligibility evaluation and prescription required. Medication is provided only if deemed medically appropriate by a licensed provider.</p>
+    <p class="fine">Billed monthly and renews automatically until you cancel. <a href="#terms">Subscription and cancellation terms</a>.</p>
+  </div>
+  <div class="callout">
+    <h3>About compounded semaglutide</h3>
+    <p style="margin:0">Compounded semaglutide may be considered by a licensed provider based on your health history, goals and medical appropriateness. <strong>Compounded medications are not FDA-approved</strong> and have not been reviewed by the FDA for safety, effectiveness or quality. Your provider can discuss the potential risks, benefits and alternatives that may be relevant to your care.</p>
+  </div>
+</div></section>
+
+<!-- 9. SECOND STEPS BAND: CTA wording is about eligibility -->
+<section class="band"><div class="wrap">
+  <h2>Start with an eligibility check</h2>
+  <ol class="steps">
+    <li><h3>Check your eligibility</h3><p>See if a treatment visit may be appropriate in a few minutes.</p></li>
+    <li><h3>Meet your provider</h3><p>Complete a medical intake for licensed-provider review.</p></li>
+    <li><h3>Start your plan</h3><p>If prescribed, receive your medication and ongoing care-team support.</p></li>
+  </ol>
+  <p style="margin-top:24px"><a class="btn" href="https://intake.example.com/start">Check eligibility</a></p>
+</div></section>
+
+<!-- 10. PRICING CARD: one monthly price, self-pay, Rx required, no "buy now" -->
+<section class="band peach"><div class="wrap">
+  <h2>Pricing</h2>
+  <div class="pcard">
+    <div class="pill">Self-pay</div>
+    <div class="row" style="margin-top:12px"><span>Compounded Semaglutide</span><strong>Monthly plan</strong></div>
+    <div class="row"><span>Monthly price</span><span class="price" style="font-size:30px"><span class="ph">$199</span></span></div>
+    <div class="row"><span>Includes</span><span style="text-align:right">Provider care, medication if prescribed, shipping</span></div>
+    <div class="row"><span>Billing</span><span style="text-align:right">Monthly, renews until you cancel</span></div>
+    <p class="rx">Eligibility evaluation and prescription required. Medication is provided only if deemed medically appropriate by a licensed provider.</p>
+    <p class="fine">Available for provider review. You are not charged for medication unless it is prescribed. <span class="ph">Confirm when the first charge happens and state it here.</span></p>
+    <a class="btn" href="https://intake.example.com/start">Get started</a>
+  </div>
+</div></section>
+
+<!-- 11. IMPORTANT SAFETY INFORMATION (#safety): Rx, not FDA-approved, boxed warning, contraindications, side effects -->
+<section class="band isi" id="safety"><div class="wrap" style="max-width:860px">
+  <h2>Important safety information</h2>
+  <p><strong>Prescription required.</strong> Compounded semaglutide is available only with a prescription from a licensed provider at <span class="ph">Medical Group Legal Name, P.A.</span> and is provided only if deemed medically appropriate.</p>
+  <p>Compounded semaglutide is prepared by <span class="ph">Pharmacy Legal Name</span>, a state-licensed 503A compounding pharmacy in <span class="ph">City, State</span> (license <span class="ph">#000000</span>). Compounded medications are not FDA-approved and have not been reviewed by the FDA for safety, effectiveness or quality.</p>
+  <div class="box">
+    <h3>WARNING: RISK OF THYROID C-CELL TUMORS</h3>
+    <p>In rodents, semaglutide caused thyroid C-cell tumors. It is unknown whether it causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans. Do not use if you or a family member have ever had MTC, or if you have Multiple Endocrine Neoplasia syndrome type 2 (MEN 2). Tell your provider if you get a lump or swelling in the neck, trouble swallowing, hoarseness or shortness of breath.</p>
+  </div>
+  <p><strong>Do not use</strong> if you are allergic to semaglutide or any of its ingredients, or if you are pregnant or plan to become pregnant.</p>
+  <p><strong>Possible serious side effects</strong> include:</p>
+  <ul>
+    <li>Inflammation of the pancreas (pancreatitis)</li>
+    <li>Gallbladder problems</li>
+    <li>Low blood sugar, especially with insulin or sulfonylureas</li>
+    <li>Kidney problems</li>
+    <li>Serious allergic reactions</li>
+    <li>Changes in vision in people with type 2 diabetes</li>
+    <li>Depression or thoughts of suicide</li>
+  </ul>
+  <p>Stop using and get medical help right away if you have severe stomach pain that will not go away, or signs of a serious allergic reaction.</p>
+  <p><strong>Common side effects</strong> include nausea, vomiting, diarrhea, constipation, stomach pain and decreased appetite.</p>
+  <p>Tell your provider about all your medical conditions and all medicines you take. This is not a complete list of risks. Talk to your provider about the risks, benefits and alternatives.</p>
+  <p class="fine"><span class="ph">Have the medical group's clinicians approve this wording before launch.</span></p>
+</div></section>
+
+<!-- Subscription terms summary, linked from every price -->
+<section class="band mist" id="terms"><div class="wrap" style="max-width:860px">
+  <h2>Subscription and cancellation terms</h2>
+  <ul>
+    <li><strong>Price:</strong> <span class="ph">$199</span> per month. The same price applies at every dose. <span class="ph">Change this line if it isn't true.</span></li>
+    <li><strong>Billing:</strong> charged every month on the date of your first charge. Your plan renews automatically until you cancel.</li>
+    <li><strong>Cancel anytime:</strong> in your account, by email at <span class="ph">support@yourdomain.com</span> or by phone at <span class="ph">(000) 000-0000</span>. Cancel before your next billing date to stop the next renewal.</li>
+    <li><strong>Refunds:</strong> see our <a href="#">Refund and Cancellation Policy</a> for what can be refunded once medication has been prescribed or shipped.</li>
+  </ul>
+</div></section>
+
+</main>
+
+<!-- 12. FOOTER: legal name, address, phone, email, policy links, results disclaimer, linked certification seal -->
+<footer class="band"><div class="wrap">
+  <div class="cols">
+    <div>
+      <div class="logo"><span class="ph">Brandname Health</span></div>
+      <p style="margin-top:10px"><span class="ph">Brandname Health, LLC</span><br><span class="ph">123 Main Street, Suite 100, City, ST 00000</span><br>Phone: <span class="ph">(000) 000-0000</span><br>Email: <span class="ph">support@yourdomain.com</span></p>
+      <p>Medical services provided by <span class="ph">Medical Group Legal Name, P.A.</span> Prescriptions filled by <span class="ph">Pharmacy Legal Name</span>.</p>
+    </div>
+    <div>
+      <strong>Policies</strong>
+      <ul>
+        <li><a href="#">Privacy Policy and HIPAA Notice</a></li>
+        <li><a href="#">Consent to Telehealth</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Refund and Cancellation Policy</a></li>
+        <li><a href="#terms">Subscription Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <a class="seal" href="#"><b>LS</b><span>LegitScript certified<br><span style="font-size:12px;opacity:.8">Replace with the official seal code</span></span></a>
+      <p style="margin-top:16px">Individual results may vary.</p>
+      <p class="fine">Compounded medications are not FDA-approved. Prescription required.</p>
+    </div>
+  </div>
+</div></footer>
+
+</body>
+</html>
